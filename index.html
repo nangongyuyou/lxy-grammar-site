@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>《不就是语法和长难句吗？》全书交互精读 App — Android · iOS · 全端离线</title>
+<meta name="description" content="6色语法成分可视化、主干剥离、词级智能比对、多端原生适配的英语语法与长难句交互学习工具。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #FAF6EE;
+  --card: #FFFFFF;
+  --soft: #F1E9DC;
+  --ink: #151B26;
+  --ink-2: #4A5568;
+  --ink-3: #7A8599;
+  --line: #E4D9C7;
+  --plum: #8B1E4F;
+  --plum-d: #6B143B;
+  --plum-soft: #FDF0F6;
+  --gold: #B45309;
+  --c-s: #1D4ED8; --bg-s: #DBEAFE;
+  --c-v: #C2410C; --bg-v: #FFEDD5;
+  --c-o: #047857; --bg-o: #D1FAE5;
+  --c-a: #B45309; --bg-a: #FEF3C7;
+  --c-d: #0E7490; --bg-d: #CFFAFE;
+  --c-c: #6D28D9; --bg-c: #EDE9FE;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  line-height: 1.7; overflow-x: hidden;
+  background-image: radial-gradient(rgba(139,30,79,.05) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* NAV */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250,246,238,.88); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-in {
+  max-width: 1180px; margin: 0 auto; padding: 14px 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 900; font-size: 17px; }
+.logo-mark {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, #9A1C56, #6B143B);
+  color: #FAF6EE; display: grid; place-items: center; font-family: 'Noto Serif SC', serif; font-size: 16px;
+}
+.nav-links { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 700; }
+.nav-links a { color: var(--ink-2); text-decoration: none; transition: color .15s; }
+.nav-links a:hover { color: var(--plum); }
+.nav-cta {
+  background: var(--plum); color: #fff !important; padding: 8px 16px; border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(139,30,79,.24);
+}
+.nav-cta:hover { background: var(--plum-d); }
+@media (max-width: 720px) { .nav-links a:not(.nav-cta) { display: none; } }
+
+/* HERO */
+.hero {
+  max-width: 1180px; margin: 0 auto; padding: 64px 22px 48px;
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 44px; align-items: center;
+}
+@media (max-width: 920px) { .hero { grid-template-columns: 1fr; padding-top: 36px; gap: 28px; } }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--plum-soft); color: var(--plum); border: 1px solid rgba(139,30,79,.2);
+  padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; margin-bottom: 18px;
+}
+h1 {
+  font-family: 'Noto Serif SC', serif; font-size: clamp(32px, 4.6vw, 54px);
+  line-height: 1.18; margin: 0 0 18px; letter-spacing: -0.02em;
+}
+h1 em { font-style: normal; color: var(--plum); }
+.hero-sub { font-size: 17px; color: var(--ink-2); max-width: 540px; margin: 0 0 28px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px;
+  border-radius: 14px; font-weight: 800; font-size: 15px; text-decoration: none;
+  cursor: pointer; border: 2px solid transparent; transition: transform .12s, box-shadow .15s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--plum); color: #fff; box-shadow: 0 8px 22px rgba(139,30,79,.28); }
+.btn-primary:hover { background: var(--plum-d); }
+.btn-outline { background: var(--card); color: var(--ink); border-color: var(--line); }
+.btn-outline:hover { border-color: var(--plum); color: var(--plum); }
+.privacy-note { margin-top: 14px; font-size: 13px; color: var(--ink-3); }
+
+/* INTERACTIVE LIVE SYNTAX DEMO CARD */
+.demo-card {
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 24px;
+  padding: 24px; box-shadow: 0 18px 46px rgba(21,27,38,.09); position: relative;
+}
+.demo-hd {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding-bottom: 14px; border-bottom: 1px dashed var(--line); margin-bottom: 16px; flex-wrap: wrap;
+}
+.demo-toggles { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip-btn {
+  border: 1px solid var(--line); background: var(--soft); border-radius: 999px;
+  padding: 5px 11px; font-size: 12px; font-weight: 800; cursor: pointer; color: var(--ink-2);
+}
+.chip-btn.on { background: var(--plum); color: #fff; border-color: var(--plum); }
+.demo-sent { font-size: 22px; line-height: 1.95; font-weight: 700; margin-bottom: 12px; }
+.tok { display: inline; padding: 2px 5px; border-radius: 7px; border-bottom: 2px solid transparent; transition: all .2s; }
+.hl-on .tok-s { color: var(--c-s); background: var(--bg-s); border-bottom-color: var(--c-s); }
+.hl-on .tok-v { color: var(--c-v); background: var(--bg-v); border-bottom-color: var(--c-v); }
+.hl-on .tok-o { color: var(--c-o); background: var(--bg-o); border-bottom-color: var(--c-o); }
+.hl-on .tok-a { color: var(--c-a); background: var(--bg-a); border-bottom-color: var(--c-a); }
+.hl-on .tok-d { color: var(--c-d); background: var(--bg-d); border-bottom-color: var(--c-d); }
+.hl-on .tok-c { color: var(--c-c); background: var(--bg-c); border-bottom-color: var(--c-c); }
+.tok sub { font-size: 11px; font-weight: 800; margin-left: 2px; opacity: .82; }
+.hide-tags .tok sub { display: none; }
+.skeleton .tok-a, .skeleton .tok-d, .skeleton .tok-c { opacity: .2; }
+.demo-zh { font-size: 14px; color: var(--ink-2); margin-bottom: 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.leg { padding: 2px 9px; border-radius: 6px; font-weight: 800; }
+
+/* STATS STRIP */
+.stats {
+  max-width: 1180px; margin: 16px auto 56px; padding: 0 22px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px;
+}
+.stat {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  padding: 18px 20px; text-align: center;
+}
+.stat-n { font-family: 'Noto Serif SC', serif; font-size: 30px; font-weight: 900; color: var(--plum); line-height: 1.2; }
+.stat-l { font-size: 13px; color: var(--ink-2); font-weight: 700; margin-top: 4px; }
+
+/* SECTIONS */
+.sec { max-width: 1180px; margin: 0 auto 68px; padding: 0 22px; }
+.sec-h { font-family: 'Noto Serif SC', serif; font-size: clamp(24px, 3vw, 34px); margin: 0 0 10px; }
+.sec-sub { color: var(--ink-2); margin: 0 0 26px; font-size: 15px; }
+.feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+.feat {
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px;
+  transition: transform .18s, border-color .18s;
+}
+.feat:hover { transform: translateY(-3px); border-color: var(--plum); }
+.feat-ico {
+  width: 44px; height: 44px; border-radius: 12px; background: var(--plum-soft);
+  color: var(--plum); display: grid; place-items: center; font-size: 22px; margin-bottom: 14px;
+}
+.feat h3 { margin: 0 0 8px; font-size: 18px; }
+.feat p { margin: 0; font-size: 14px; color: var(--ink-2); }
+
+/* INSTALL CARDS */
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.dl-card {
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; padding: 26px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.dl-badge {
+  display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 10px;
+  border-radius: 999px; background: var(--soft); color: var(--ink-2); margin-bottom: 10px;
+}
+.dl-card h3 { margin: 0 0 8px; font-size: 21px; }
+.dl-card ul { margin: 0 0 20px; padding-left: 18px; font-size: 14px; color: var(--ink-2); }
+.dl-card li { margin-bottom: 6px; }
+
+footer {
+  border-top: 1px solid var(--line); padding: 32px 22px; text-align: center;
+  font-size: 13px; color: var(--ink-3);
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#">
+      <span class="logo-mark">语</span>
+      <span>语法与长难句 · 交互精读版</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#features">核心交互</a>
+      <a href="#devices">全端适配</a>
+      <a href="#download">私有发布下载</a>
+      <a class="nav-cta" href="https://github.com/nangongyuyou/lxy-grammar-app/releases" target="_blank" rel="noopener">🔒 授权获取 APK / IPA</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">✨ Android APK · iOS IPA · 100% 离线单核</div>
+    <h1>把厚重纸质语法书，重铸成<em>一眼看穿句型</em>的交互精读 App</h1>
+    <p class="hero-sub">
+      全局 6 色成分可视化、一键剥离修饰语看主干、汉译英词级智能比对、红笔作文改错与全端自适应排版——手机、平板、16:9 电脑与 21:9 带鱼屏无缝精读。
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/nangongyuyou/lxy-grammar-app/releases" target="_blank" rel="noopener">🔒 进入私有 Release 下载</a>
+      <a class="btn btn-outline" href="#download">📱 查看 Android / iOS 安装说明</a>
+    </div>
+    <p class="privacy-note">🛡️ 隐私隔离声明：本宣传站为公开页面，不含任何书籍正文数据与安装包；源码、全书资产与 APK/IPA 发布包均托管于私有仓库。</p>
+  </div>
+
+  <div class="demo-card hl-on" id="demo-card">
+    <div class="demo-hd">
+      <strong style="font-size:14px;color:var(--plum)">🎨 现场试玩 · 6色语法成分引擎</strong>
+      <div class="demo-toggles">
+        <button class="chip-btn on" id="t-hl" onclick="toggleDemo('hl-on', this)">6色高亮</button>
+        <button class="chip-btn on" id="t-tag" onclick="toggleDemo('hide-tags', this, true)">成分汉字</button>
+        <button class="chip-btn" id="t-sk" onclick="toggleDemo('skeleton', this)">🦴 只看主干</button>
+      </div>
+    </div>
+    <div class="demo-sent">
+      <span class="tok tok-c">Although<sub>连</sub></span>
+      <span class="tok tok-s">the storm<sub>主</sub></span>
+      <span class="tok tok-v">lasted<sub>谓</sub></span>
+      <span class="tok tok-d">all night<sub>状</sub></span>,
+      <span class="tok tok-s">the hikers<sub>主</sub></span>
+      <span class="tok tok-v">reached<sub>谓</sub></span>
+      <span class="tok tok-a">the mountain<sub>定</sub></span>
+      <span class="tok tok-o">hut<sub>宾</sub></span>
+      <span class="tok tok-d">safely<sub>状</sub></span>.
+    </div>
+    <div class="demo-zh">尽管暴风雨持续了一整夜，徒步者们还是安全抵达了山间木屋。（演示示例句）</div>
+    <div class="legend">
+      <span class="leg" style="color:var(--c-s);background:var(--bg-s)">主语</span>
+      <span class="leg" style="color:var(--c-v);background:var(--bg-v)">谓语</span>
+      <span class="leg" style="color:var(--c-o);background:var(--bg-o)">宾/表语</span>
+      <span class="leg" style="color:var(--c-a);background:var(--bg-a)">定语</span>
+      <span class="leg" style="color:var(--c-d);background:var(--bg-d)">状语</span>
+      <span class="leg" style="color:var(--c-c);background:var(--bg-c)">连/助词</span>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><div class="stat-n">7 篇</div><div class="stat-l">全书完整章节 + 附录</div></div>
+  <div class="stat"><div class="stat-n">196 句</div><div class="stat-l">长难句 6 色成分精析</div></div>
+  <div class="stat"><div class="stat-n">137 组</div><div class="stat-l">汉译英词级智能比对</div></div>
+  <div class="stat"><div class="stat-n">60 题</div><div class="stat-l">课后点兵即点即出解析</div></div>
+  <div class="stat"><div class="stat-n">0.5×–2×</div><div class="stat-l">无级字号缩放 + 深色模式</div></div>
+</section>
+
+<section class="sec" id="features">
+  <h2 class="sec-h">为深度英语精读重构的交互体验</h2>
+  <p class="sec-sub">拒绝扫描 PDF 放大缩小来回翻答案，把每一个知识点变成可点、可测、可记的交互组件。</p>
+  <div class="feat-grid">
+    <div class="feat">
+      <div class="feat-ico">🎨</div>
+      <h3>全句 6 色成分与主干剥离</h3>
+      <p>主、谓、宾/表、定、状、连/助词一目了然；支持一键关闭成分汉字或淡化修饰语，瞬间锁定英语句子骨架。</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ico">🔬</div>
+      <h3>汉译英词级 Diff 智能批改</h3>
+      <p>随堂翻译与课后点兵支持直接作答并本地保存，点击核对自动按词级标出命中、漏词与拼写差异。</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ico">🖍️</div>
+      <h3>沉浸式红笔作文语法改错</h3>
+      <p>内置 6 篇高分考生作文逐处批改交互，点击错误片段即时展开病句原因与地道改写对照。</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ico">📊</div>
+      <h3>全屏语法大表库 & 避坑补丁</h3>
+      <p>19 张核心词法/句法大表支持一键全屏放大学习，并内嵌考场高频避坑补丁与正误双栏对比。</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ico">📒</div>
+      <h3>生词本 · 错题本 · 随堂笔记</h3>
+      <p>全部进度与笔记持久化保存在本地，支持 JSON 一键导出与跨设备导入恢复，完全不依赖云端账号。</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ico">⚡</div>
+      <h3>100% 离线打包 · 内嵌圆体</h3>
+      <p>内置精选子集化圆体 WOFF2 与全部原书漫画插图，地铁、飞机、图书馆无网环境下毫秒级秒开。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="devices">
+  <h2 class="sec-h">一套核心，四端原生级自适应</h2>
+  <p class="sec-sub">从单手地铁刷题到 21:9 超宽带鱼屏桌面精读，每个尺寸都有专属布局。</p>
+  <div class="feat-grid">
+    <div class="feat">
+      <div class="feat-ico">📱</div>
+      <h3>手机端（iOS / Android）</h3>
+      <p>底部拇指导航栏 + 安全区适配 + Bottom Sheet 解析抽屉 + <code>visualViewport</code> 软键盘防遮挡。</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ico">📟</div>
+      <h3>iPad / 安卓平板</h3>
+      <p>触控大字号卡片排版，横竖屏平滑切换，配合手写或外接键盘高效刷题。</p>
+    </div>
+    <div class="feat">
+      <div class="feat-ico">🖥️</div>
+      <h3>16:9 电脑 & 21:9 带鱼屏</h3>
+      <p>16:9 满屏大字阅读 + 伴读侧栏；21:9 超宽屏自动展开双侧停靠栏，目录、正文、拆解/错题同屏并行。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="download">
+  <h2 class="sec-h">私有发布渠道（Android APK & iOS IPA）</h2>
+  <p class="sec-sub">所有安装包与全书数据均托管于私有仓库 <code>nangongyuyou/lxy-grammar-app</code>，仅限已授权 GitHub 账号访问。</p>
+  <div class="dl-grid">
+    <div class="dl-card">
+      <div>
+        <span class="dl-badge">Android · 已签名 Release APK</span>
+        <h3>🤖 Android 安装包 (.apk)</h3>
+        <ul>
+          <li>通过 GitHub Actions 云端自动编译并完成 Release 签名。</li>
+          <li>下载 <code>LXY-Grammar-Android.apk</code> 后直接在安卓手机/平板点击安装即可。</li>
+          <li>支持离线运行、本地自动存档与多倍字号调节。</li>
+        </ul>
+      </div>
+      <a class="btn btn-primary" style="justify-content:center" href="https://github.com/nangongyuyou/lxy-grammar-app/releases" target="_blank" rel="noopener">🔒 前往私有 Release 下载 APK</a>
+    </div>
+
+    <div class="dl-card">
+      <div>
+        <span class="dl-badge">iOS · 无签名 Release IPA</span>
+        <h3>🍎 iOS 安装包 (.ipa)</h3>
+        <ul>
+          <li>通过 GitHub Actions macOS Xcode 云端自动编译打包。</li>
+          <li>下载 <code>LXY-Grammar-iOS-unsigned.ipa</code>，使用 <strong>TrollStore / AltStore / SideStore / Sideloadly</strong> 等自签工具安装至 iPhone / iPad。</li>
+          <li>完整适配灵动岛与底部安全区手势栏。</li>
+        </ul>
+      </div>
+      <a class="btn btn-outline" style="justify-content:center" href="https://github.com/nangongyuyou/lxy-grammar-app/releases" target="_blank" rel="noopener">🔒 前往私有 Release 下载 IPA</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 LXY Grammar Interactive · Public Showcase Page Only · App Source & Releases are Strictly Private.
+</footer>
+
+<script>
+function toggleDemo(cls, btn, invert) {
+  const card = document.getElementById('demo-card');
+  const active = card.classList.toggle(cls);
+  btn.classList.toggle('on', invert ? !active : active);
+}
+</script>
+</body>
+</html>
