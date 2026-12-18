@@ -1,7 +1,7 @@
 # 刘晓燕双书全交互精读 App · 公开宣传站
 
 > 🌐 **在线宣传官网**：<https://nangongyuyou.github.io/lxy-grammar-site/>  
-> 📦 **最新版本**：`v2.1.1`（Android APK × 2 · iOS IPA × 2 · 全端离线 HTML × 2）
+> 📦 **最新版本**：`v2.1.2`（Android APK × 2 · iOS IPA × 2 · 全端离线 HTML × 2）
 
 本仓库为 **公开（Public）宣传落地页仓库**，通过 GitHub Pages 自动发布公开介绍网站与功能实拍截图。
 
@@ -35,4 +35,4 @@
 ## 🔒 隐私隔离说明
 
 - **本公开仓库不包含**任何全书正文数据、离线 HTML 文件或 APK/IPA 安装包。
-- 所有离线资产、Capacitor 打包配置与云端构建产物均托管于 **私有仓库** [`nangongyuyou/lxy-grammar-app`](https://github.com/nangongyuyou/lxy-grammar-app/releases/tag/v2.1.1)（仅仓库所有者及授权成员可见）。
+- 所有离线资产、Capacitor 打包配置与云端构建产物均托管于 **私有仓库** [`nangongyuyou/lxy-grammar-app`](https://github.com/nangongyuyou/lxy-grammar-app/releases/tag/v2.1.2)（仅仓库所有者及授权成员可见）。
